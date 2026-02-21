@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>马年春节 · 云禧新章</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style>
+      :root {
+        --bg: #110606;
+        --panel: rgba(27, 9, 9, 0.7);
+        --gold: #f8d07a;
+        --gold-soft: #f4e2b2;
+        --red: #9f1b1b;
+        --red-soft: #d24545;
+        --ink: #fdf8ef;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Noto Serif SC", "Microsoft Yahei", serif;
+        color: var(--ink);
+        background: radial-gradient(circle at 20% 20%, #3a1010 0%, var(--bg) 45%, #050202 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .grain::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: radial-gradient(rgba(255,255,255,0.05) 0.6px, transparent 0.6px);
+        background-size: 3px 3px;
+        pointer-events: none;
+        opacity: 0.35;
+      }
+
+      .container {
+        width: min(1100px, 92vw);
+        margin: 0 auto;
+        padding: 3.5rem 0 4rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .seal {
+        display: inline-block;
+        padding: 0.35rem 0.8rem;
+        border: 1px solid rgba(248, 208, 122, 0.5);
+        letter-spacing: 0.2rem;
+        color: var(--gold-soft);
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        letter-spacing: 0.12em;
+        font-weight: 600;
+      }
+
+      .subtitle {
+        margin-top: 0.7rem;
+        color: #dfcaa0;
+        font-size: clamp(0.95rem, 2vw, 1.1rem);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 1.2rem;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid rgba(248, 208, 122, 0.18);
+        border-radius: 20px;
+        padding: 1.2rem;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .poem {
+        line-height: 2;
+        font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+        color: #f6e6c2;
+        text-align: center;
+        padding: 1rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1rem;
+      }
+
+      button {
+        background: linear-gradient(140deg, #7e1414, #b42525);
+        border: 1px solid rgba(248, 208, 122, 0.4);
+        color: #fff8e8;
+        padding: 0.65rem 1rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, filter 0.2s ease;
+      }
+
+      button:hover { transform: translateY(-2px); filter: brightness(1.12); }
+      button:active { transform: translateY(0); }
+
+      .blessing {
+        margin-top: 1rem;
+        min-height: 2.5rem;
+        color: var(--gold-soft);
+      }
+
+      .lantern-wrap {
+        text-align: center;
+        padding-top: 0.6rem;
+      }
+
+      .lantern {
+        width: 150px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .lantern-body {
+        width: 100%;
+        aspect-ratio: 1 / 1.25;
+        border-radius: 45% 45% 50% 50%;
+        background: radial-gradient(circle at 50% 40%, #f16a6a 0%, #bf1d1d 55%, #7f0f0f 100%);
+        border: 2px solid rgba(248, 208, 122, 0.55);
+        box-shadow: 0 0 18px rgba(224, 79, 79, 0.35);
+      }
+
+      .lantern.glow .lantern-body {
+        box-shadow: 0 0 28px rgba(255, 155, 90, 0.82), 0 0 70px rgba(255, 120, 80, 0.28);
+      }
+
+      .knot, .tassel {
+        width: 8px;
+        background: var(--gold);
+        margin: 0 auto;
+      }
+
+      .knot { height: 26px; }
+      .tassel { height: 44px; border-radius: 0 0 8px 8px; }
+
+      .horse {
+        margin-top: 1.2rem;
+        text-align: center;
+        color: #f9ddb0;
+      }
+
+      .horse .emoji {
+        font-size: 2rem;
+        display: inline-block;
+        transition: transform 0.28s ease;
+      }
+
+      .horse.gallop .emoji {
+        transform: translateX(8px) scale(1.08) rotate(-4deg);
+      }
+
+      .footer {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+
+      .tile { text-align: center; }
+
+      .tile strong {
+        display: block;
+        color: var(--gold);
+        font-size: 1.25rem;
+      }
+
+      canvas#fireworks {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      @media (max-width: 850px) {
+        .hero { grid-template-columns: 1fr; }
+        .footer { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body class="grain">
+    <canvas id="fireworks"></canvas>
+    <main class="container">
+      <header>
+        <div class="seal">乙巳贺岁 · 马到成功</div>
+        <h1>马年春节 · 云禧新章</h1>
+        <p class="subtitle">andy宏健 马年送福！恭贺新春： 点灯、纳福、放烟花，感受新春仪式感。</p>
+      </header>
+
+      <section class="hero">
+        <article class="card">
+          <div class="poem" id="poem">
+            春风拂槛马蹄疾，<br />
+            瑞雪盈门福字新。<br />
+            灯影映红千户愿，<br />
+            云禧同启万家春。
+          </div>
+          <div class="actions">
+            <button id="nextBlessing">抽一签新年祝福</button>
+            <button id="launchFireworks">点燃烟花</button>
+          </div>
+          <p class="blessing" id="blessingText">点击按钮，迎接属于你的马年好彩头。</p>
+        </article>
+
+        <article class="card lantern-wrap">
+          <div class="lantern" id="lantern">
+            <div class="knot"></div>
+            <div class="lantern-body"></div>
+            <div class="tassel"></div>
+          </div>
+          <div class="actions" style="justify-content: center">
+            <button id="toggleLantern">点亮宫灯</button>
+            <button id="gallop">骏马启程</button>
+          </div>
+          <div class="horse" id="horse">
+            <span class="emoji">🐎</span>
+            <p>愿你新岁策马奔腾，所行皆坦途。</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="footer">
+        <div class="card tile"><strong>吉</strong>福运常在</div>
+        <div class="card tile"><strong>顺</strong>诸事皆成</div>
+        <div class="card tile"><strong>安</strong>岁岁无忧</div>
+      </section>
+    </main>
+
+    <script>
+      const blessings = [
+        "马到成功，鸿运当头，万事顺遂。",
+        "新岁启程，贵人常伴，财喜双全。",
+        "门迎百福，家和业兴，平安喜乐。",
+        "蹄声如鼓，梦想拔节，步步高升。",
+        "灯火长明，心愿得偿，岁岁丰盈。"
+      ];
+
+      const blessingText = document.getElementById("blessingText");
+      const lantern = document.getElementById("lantern");
+      const horse = document.getElementById("horse");
+      const toggleLanternBtn = document.getElementById("toggleLantern");
+      const fireworksBtn = document.getElementById("launchFireworks");
+
+      document.getElementById("nextBlessing").addEventListener("click", () => {
+        const idx = Math.floor(Math.random() * blessings.length);
+        blessingText.textContent = `签文：${blessings[idx]}`;
+      });
+
+      toggleLanternBtn.addEventListener("click", () => {
+        const glow = lantern.classList.toggle("glow");
+        toggleLanternBtn.textContent = glow ? "熄灭宫灯" : "点亮宫灯";
+      });
+
+      document.getElementById("gallop").addEventListener("click", () => {
+        horse.classList.add("gallop");
+        blessingText.textContent = "骏马踏春，愿你今年快人一步，胜券在握。";
+        setTimeout(() => horse.classList.remove("gallop"), 450);
+      });
+
+      const canvas = document.getElementById("fireworks");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function spawnFirework(x, y) {
+        for (let i = 0; i < 80; i++) {
+          const angle = (Math.PI * 2 * i) / 80;
+          const speed = Math.random() * 2.6 + 1;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 70,
+            hue: 20 + Math.random() * 40
+          });
+        }
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles = particles.filter((p) => p.life > 0);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.02;
+          p.life -= 1;
+          ctx.beginPath();
+          ctx.fillStyle = `hsla(${p.hue}, 95%, 65%, ${p.life / 70})`;
+          ctx.arc(p.x, p.y, 1.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      fireworksBtn.addEventListener("click", () => {
+        spawnFirework(window.innerWidth * 0.35, window.innerHeight * 0.38);
+        spawnFirework(window.innerWidth * 0.62, window.innerHeight * 0.32);
+        blessingText.textContent = "烟花已绽放：愿山河锦绣，家国同春。";
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      tick();
+    </script>
+  </body>
+</html>
